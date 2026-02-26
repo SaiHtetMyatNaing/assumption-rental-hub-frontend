@@ -32,7 +32,7 @@ function DashboardContent() {
 
   useEffect(() => {
     if (!token) return;
-    apiFetch('/api/dashboard', {}, token)
+    apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard`, {}, token)
       .then(setData)
       .catch(console.error)
       .finally(() => setLoading(false));

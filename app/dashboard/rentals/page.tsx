@@ -30,7 +30,7 @@ function RentalsContent() {
   const load = () => {
     if (!token) return;
     setLoading(true);
-    apiFetch('/api/rentals', {}, token)
+    apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/rentals`, {}, token)
       .then(d => setRentals(d.rentals))
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -41,7 +41,7 @@ function RentalsContent() {
   const doAction = async (id: string, action: string) => {
     setActionLoading(id + action);
     try {
-      await apiFetch(`/api/rentals/${id}`, { method: 'PATCH', body: JSON.stringify({ action }) }, token!);
+      await apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/rentals/${id}`, { method: 'PATCH', body: JSON.stringify({ action }) }, token!);
       load();
     } catch (err: any) {
       alert(err.message);

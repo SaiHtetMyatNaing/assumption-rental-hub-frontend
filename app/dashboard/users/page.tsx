@@ -25,7 +25,7 @@ function UsersContent() {
 
   useEffect(() => {
     if (!token) return;
-    apiFetch('/api/users', {}, token)
+    apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users`, {}, token)
       .then(d => setUsers(d.users))
       .catch(console.error)
       .finally(() => setLoading(false));

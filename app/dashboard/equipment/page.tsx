@@ -55,9 +55,9 @@ function EquipmentContent() {
     setSaving(true); setError('');
     try {
       if (editing) {
-        await apiFetch(`/api/equipment/${editing._id}`, { method: 'PATCH', body: JSON.stringify(form) }, token!);
+        await apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/equipment/${editing._id}`, { method: 'PATCH', body: JSON.stringify(form) }, token!);
       } else {
-        await apiFetch('/api/equipment', { method: 'POST', body: JSON.stringify(form) }, token!);
+        await apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/equipment`, { method: 'POST', body: JSON.stringify(form) }, token!);
       }
       setShowModal(false);
       load();

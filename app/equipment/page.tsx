@@ -45,7 +45,7 @@ function EquipmentContent() {
   const load = () => {
     if (!token) return;
     setLoading(true);
-    apiFetch('/api/equipment', {}, token)
+    apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/equipment`, {}, token)
       .then(d => setEquipment(d.equipment))
       .catch(console.error)
       .finally(() => setLoading(false));

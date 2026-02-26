@@ -1,33 +1,4 @@
-# RentalHub Frontend – Equipment Rental Management UI
-
-This repository currently runs in frontend-only mode. The UI consumes an external API served on http://localhost:3001. Client-side requests are routed through lib/api.ts without changing the fetch algorithm; relative URLs are prefixed with the 3001 base automatically.
-
-## Frontend-Only Setup (Current)
-
-- Requirements: Node.js 18+, an API server available at http://localhost:3001
-- Install dependencies:
-
-```bash
-npm install
-```
-
-- Run development server:
-
-```bash
-npm run dev
-```
-
-- Open http://localhost:3000 for the UI
-- Ensure your backend API is running on http://localhost:3001
-- How requests are built: lib/api.ts will turn a relative path like /api/equipment into http://localhost:3001/api/equipment. Absolute URLs are not modified.
-
-### Configuration
-- API base is hardcoded in lib/api.ts to http://localhost:3001 for explicitness. If you need a different host/port, update lib/api.ts accordingly.
-- Authentication: if a JWT token is provided to apiFetch, it is sent as Authorization: Bearer <token>.
-
----
-
-## Legacy Full-Stack Notes (Reference)
+# RentalHub – Equipment Rental Management System
 
 A full-stack web application for managing equipment rentals in universities, laboratories, media departments, and small businesses.
 
